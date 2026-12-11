@@ -1,0 +1,25 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Pantech VEGA IRON 2 (EF63) on the mainline kernel.
+#
+
+import /vendor/etc/init/hw/init.qcom.usb.rc
+
+on fs
+    mount_all /vendor/etc/fstab.qcom --early
+    mkdir /mnt/vendor/persist 0771 root system
+    restorecon_recursive /mnt/vendor/persist
+
+on late-fs
+    mount_all /vendor/etc/fstab.qcom --late
+
+on post-fs-data
+    mkdir /data/vendor 0771 root system
+
+on boot
+    # The panel backlight, for the lights HAL and the system UI
+    chown system system /sys/class/backlight/fd922800.dsi.0/brightness
+    chmod 0664 /sys/class/backlight/fd922800.dsi.0/brightness

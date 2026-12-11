@@ -1,0 +1,13 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# The GPU microcode the msm DRM driver loads
+firmware_directories /vendor/firmware/
+
+/dev/rtc0                 0660   system     system
+
+# Backlight
+/sys/class/backlight/*    brightness       0664   system   system

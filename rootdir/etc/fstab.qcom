@@ -1,0 +1,18 @@
+# Android fstab file.
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+# EF63 on mainline: no vendor partition, the vendor tree lives in
+# /system/vendor. The by-name links come from androidboot.boot_devices.
+
+#<src>                                                  <mnt_point>             <type>  <mnt_flags and options>                                                         <fs_mgr_flags>
+/dev/block/by-name/system                               /system                 ext4    ro,barrier=1                                                                    wait,first_stage_mount
+/dev/block/by-name/boot                                 /boot                   emmc    defaults                                                                        defaults
+/dev/block/by-name/recovery                             /recovery               emmc    defaults                                                                        defaults
+/dev/block/by-name/emmclog                              /misc                   emmc    defaults                                                                        defaults
+/dev/block/by-name/cache                                /cache                  f2fs    nosuid,nodev,noatime,inline_xattr,flush_merge,data_flush                        wait,formattable,check
+/dev/block/by-name/cache                                /cache                  ext4    nosuid,nodev,noatime                                                            wait,formattable,check
+/dev/block/by-name/userdata                             /data                   f2fs    nosuid,nodev,noatime,inline_xattr,data_flush                                    latemount,wait,check,formattable,length=-16384
+/dev/block/by-name/userdata                             /data                   ext4    nosuid,nodev,noatime,noauto_da_alloc                                            latemount,wait,check,quota,formattable,length=-16384
+/dev/block/by-name/persist                              /mnt/vendor/persist     ext4    nosuid,nodev,noatime                                                            wait,check
+/devices/platform/soc/f98a4900.mmc/mmc_host*            auto                    auto    defaults                                                                        wait,voldmanaged=sdcard1:auto,noemulatedsd
