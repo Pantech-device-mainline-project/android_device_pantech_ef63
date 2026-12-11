@@ -18,3 +18,25 @@ Camera  | 13M wide OIS / 2.1M FULL HD
 
 
 ![SKY VEGA IRON 2](https://github.com/rlawoehd187/device_images/blob/main/Iron2.jpg?raw=true "SKY VEGA IRON2")
+
+Mainline kernel (lineage-19.1-mainline)
+---------------------------------------
+
+This branch boots LineageOS 19.1 on the mainline Linux 7.4 kernel of
+`kernel/pantech/msm8974`, with DRM/KMS (drm_hwcomposer), minigbm and Mesa
+freedreno instead of the downstream display and GPU blobs. It does not use
+`device/pantech/msm8974-common` (`TARGET_PANTECH_MAINLINE` keeps its HALs out
+of the build).
+
+Kernel build requirements:
+
+- The clang 18 (`clang-r510928`) of the AOSP kernel prebuilts in
+  `prebuilts/clang/kernel/aosp/linux-x86`.
+- A host Rust toolchain (rustup stable) and bindgen: ashmem is the Rust
+  driver. Override the paths with `EF63_RUST_TOOLCHAIN` and `EF63_BINDGEN`.
+- Where the prebuilt clang 12 finds no host GCC, pass the host compilers with
+  absolute paths, for example
+  `export EF63_KERNEL_HOST_FLAGS="HOSTCC=$(command -v gcc) HOSTCXX=$(command -v g++)"`.
+
+The stock aboot reads a QCDT `dt.img`; `dtbtool_ef63` packs the EF63 DTB for
+every msm-id and board-id pair it lists.

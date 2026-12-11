@@ -23,8 +23,8 @@ $(call inherit-product, device/pantech/ef63/ef63.mk)
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Call the proprietary setup
-$(call inherit-product-if-exists, vendor/pantech/ef63/ef63-vendor.mk)
+# The downstream blobs of vendor/pantech/ef63 are for the 3.4 kernel: none
+# of them is used on mainline
 
 PRODUCT_NAME := lineage_ef63
 PRODUCT_DEVICE := ef63
