@@ -1,0 +1,4 @@
+service vendor.vibrator-ef63 /vendor/bin/hw/android.hardware.vibrator-service.ef63
+    class hal
+    user system
+    group system input
