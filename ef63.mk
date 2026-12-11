@@ -21,6 +21,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/cr-tk-300k.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/cr-tk-300k.kl
 
+# Lights: the backlight, the key backlight of the touch keys and the RGB
+# indicator
+PRODUCT_PACKAGES += \
+    android.hardware.lights-service.ef63
+
 # NFC: the configuration of the PN547 of the vendor ROM
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/libnfc-nci.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nci.conf \
