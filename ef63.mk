@@ -17,5 +17,10 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/cr-tk-300k.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/cr-tk-300k.kl
 
+# Lights: the backlight, the key backlight of the touch keys and the RGB
+# indicator
+PRODUCT_PACKAGES += \
+    android.hardware.lights-service.ef63
+
 # Inherit from msm8974-common
 $(call inherit-product, device/pantech/msm8974-common/msm8974.mk)
