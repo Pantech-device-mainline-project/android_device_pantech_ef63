@@ -1,41 +1,31 @@
 #
-# Copyright (C) 2014 The LineageOS Project
+# Copyright (C) 2016 The CyanogenMod Project
+#           (C) 2017-2026 The LineageOS Project
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# SPDX-License-Identifier: Apache-2.0
 #
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Pantech VEGA IRON 2 (EF63) on the mainline kernel: board configuration.
 #
 
-PLATFORM_PATH := device/pantech/ef63
-# Inherit from msm8974-common
--include device/pantech/msm8974-common/BoardConfigCommon.mk
+DEVICE_PATH := device/pantech/ef63
 
-# Assert
-TARGET_OTA_ASSERT_DEVICE := ef63l,ef63s,ef63k,ef63
-
-# Bluetooth
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(PLATFORM_PATH)/bluetooth
-
-# Kernel
-TARGET_KERNEL_CONFIG := LineageOS_ef63_defconfig
-
-# Releasetools
-TARGET_RELEASETOOLS_EXTENSIONS := $(PLATFORM_PATH)/releasetools
-
-# Properties
-TARGET_SYSTEM_PROP += $(PLATFORM_PATH)/system.prop
-
-# Filesystem
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 26534215680
+include device/pantech/msm8974-common/BoardConfigCommon.mk
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_ef63
 TARGET_RECOVERY_DEVICE_MODULES := libinit_ef63
+
+# Kernel: the aboot reads a QCDT dt.img of the EF63 DTB alone
+TARGET_CUSTOM_DTBTOOL := dtbtool_ef63
+TARGET_KERNEL_CONFIG := \
+    qcom_defconfig \
+    ef63.config
+
+# OTA
+TARGET_OTA_ASSERT_DEVICE := ef63l,ef63s,ef63k,ef63
+
+# Partitions
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 26534215680
+
+# Properties
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
