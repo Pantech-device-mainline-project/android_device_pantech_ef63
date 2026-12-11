@@ -1,0 +1,5 @@
+service vendor.light-ef63 /vendor/bin/hw/android.hardware.lights-service.ef63
+    class hal
+    user system
+    group system radio
+    shutdown critical
