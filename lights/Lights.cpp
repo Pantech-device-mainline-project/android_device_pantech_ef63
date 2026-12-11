@@ -9,6 +9,7 @@
 #include "Lights.h"
 
 #include <dirent.h>
+#include <unistd.h>
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
@@ -53,6 +54,18 @@ bool writeStr(const std::string& path, const std::string& value) {
 
 bool writeInt(const std::string& path, int value) {
     return writeStr(path, std::to_string(value));
+}
+
+/*
+ * The timer trigger makes delay_on and delay_off as it is set, and ueventd
+ * hands them to us on the change event that follows: give it a moment.
+ */
+bool writeIntWhenReady(const std::string& path, int value) {
+    for (int i = 0; i < 50; i++) {
+        if (access(path.c_str(), W_OK) == 0) break;
+        usleep(10000);
+    }
+    return writeInt(path, value);
 }
 
 std::string ledPath(const char* led, const char* attr) {
@@ -207,8 +220,8 @@ void Lights::setIndicatorLocked(const HwLightState& state) {
     for (int i = 0; i < 3; i++) {
         if (!value[i]) continue;
         writeStr(ledPath(kIndicator[i], "trigger"), "timer");
-        writeInt(ledPath(kIndicator[i], "delay_on"), state.flashOnMs);
-        writeInt(ledPath(kIndicator[i], "delay_off"), state.flashOffMs);
+        writeIntWhenReady(ledPath(kIndicator[i], "delay_on"), state.flashOnMs);
+        writeIntWhenReady(ledPath(kIndicator[i], "delay_off"), state.flashOffMs);
     }
 }
 
