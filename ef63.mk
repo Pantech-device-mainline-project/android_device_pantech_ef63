@@ -13,10 +13,6 @@ LOCAL_PATH := device/pantech/ef63
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay
 
-# Variant firmware
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/releasetools/device_check.sh:install/bin/device_check.sh
-
 # Vendor security patch level
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.lineage.build.vendor_security_patch=2016-09-01
@@ -24,11 +20,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Keylayout
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/cr-tk-300k.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/cr-tk-300k.kl
-
-# Lights: the backlight, the key backlight of the touch keys and the RGB
-# indicator
-PRODUCT_PACKAGES += \
-    android.hardware.lights-service.ef63
 
 # NFC: the configuration of the PN547 of the vendor ROM
 PRODUCT_COPY_FILES += \
