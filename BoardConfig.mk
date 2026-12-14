@@ -29,3 +29,6 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 26534215680
 
 # Properties
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+
+# Releasetools: put the video firmware of the variant in place on install
+TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)/releasetools
