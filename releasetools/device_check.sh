@@ -25,14 +25,21 @@ esac
 echo "device_check: modem firmware for model ${model:-unknown}, ${variant:-default} video firmware"
 
 # Mount the system partition as backuptool does. The fstab of TWRP puts the
-# mount point first, that of the LineageOS recovery the device.
+# mount point first, that of the LineageOS recovery the device, and that of a
+# mainline TWRP does not have the partition at all.
 SYSDEV=$(grep -v "^#" /etc/recovery.fstab | grep -E "(^|[[:blank:]])/system[[:blank:]]" | \
     tail -n1 | tr -s "[:blank:]" "\n" | grep "^/dev/" | head -n1)
-[ -b "$SYSDEV" ] || SYSDEV=/dev/block/platform/msm_sdcc.1/by-name/system
+for SYSDEV in "$SYSDEV" /dev/block/platform/msm_sdcc.1/by-name/system \
+    /dev/block/bootdevice/by-name/system /dev/block/by-name/system; do
+  [ -b "$SYSDEV" ] && break
+done
 [ -b "$SYSDEV" ] || exit 1
-if grep -q -e "^$SYSDEV" /proc/mounts; then
-  umount $(grep -e "^$SYSDEV" /proc/mounts | cut -d" " -f2)
-fi
+# It may be mounted by the name of the link or of the partition itself
+for dev in $SYSDEV $(readlink -f $SYSDEV); do
+  for dir in $(grep -e "^$dev " /proc/mounts | cut -d" " -f2); do
+    umount $dir
+  done
+done
 if [ -d /mnt/system ]; then
   SYSMOUNT=/mnt/system
 elif [ -d /system_root ]; then
