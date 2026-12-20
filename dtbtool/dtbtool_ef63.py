@@ -4,12 +4,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-"""Pack the EF63 DTB as a QCDT version 2 dt.img.
+"""Pack the DTBs of the EF63 variants as a QCDT version 2 dt.img.
 
 Called by vendor/lineage/build/tasks/dt_image.mk as
   dtbtool_ef63 [BOARD_DTBTOOL_ARGS] -o <out> -s <page size> -p <dtc dir> <dir>
-It packs one entry per qcom,msm-id x qcom,board-id pair of the DTB, as the
-aboot matches them, all pointing at the same DTB.
+It packs the DTBs of the S, K and L variants, with one entry per
+qcom,msm-id x qcom,board-id pair of each, as the aboot matches them.
 """
 
 import argparse
@@ -17,7 +17,7 @@ import os
 import struct
 import sys
 
-DTB_NAME = "qcom-msm8974pro-pantech-ef63.dtb"
+DTB_NAMES = ["qcom-msm8974pro-pantech-ef63%s.dtb" % v for v in "skl"]
 
 
 def fdt_props(blob, wanted):
@@ -66,34 +66,40 @@ def main():
     parser.add_argument("dir")
     args = parser.parse_args()
 
-    path = None
+    paths = {}
     for root, _, files in os.walk(args.dir):
-        if DTB_NAME in files:
-            path = os.path.join(root, DTB_NAME)
-            break
-    if path is None:
-        sys.exit("dtbtool_ef63: no %s under %s" % (DTB_NAME, args.dir))
-
-    with open(path, "rb") as f:
-        dtb = f.read()
-    props = fdt_props(dtb, ("qcom,msm-id", "qcom,board-id"))
-    msm_ids = cells(props["qcom,msm-id"], 2)
-    board_ids = cells(props["qcom,board-id"], 2)
-    entries = [(m, b) for m in msm_ids for b in board_ids]
+        for name in DTB_NAMES:
+            if name in files and name not in paths:
+                paths[name] = os.path.join(root, name)
+    missing = [name for name in DTB_NAMES if name not in paths]
+    if missing:
+        sys.exit("dtbtool_ef63: no %s under %s" % (", ".join(missing), args.dir))
 
     page = args.page_size
+    dtbs, entries = [], []
+    for name in DTB_NAMES:
+        with open(paths[name], "rb") as f:
+            dtb = f.read()
+        props = fdt_props(dtb, ("qcom,msm-id", "qcom,board-id"))
+        msm_ids = cells(props["qcom,msm-id"], 2)
+        board_ids = cells(props["qcom,board-id"], 2)
+        entries += [(m, b, len(dtbs)) for m in msm_ids for b in board_ids]
+        dtbs.append(dtb.ljust((len(dtb) + page - 1) // page * page, b"\0"))
+
     header = 12 + len(entries) * 24 + 4
-    dtb_off = (header + page - 1) // page * page
-    dtb_size = (len(dtb) + page - 1) // page * page
+    offsets = [(header + page - 1) // page * page]
+    for dtb in dtbs[:-1]:
+        offsets.append(offsets[-1] + len(dtb))
 
     table = b"QCDT" + struct.pack("<II", 2, len(entries))
-    for (msm, rev), (board, subtype) in entries:
-        table += struct.pack("<6I", msm, board, subtype, rev, dtb_off, dtb_size)
+    for (msm, rev), (board, subtype), i in entries:
+        table += struct.pack("<6I", msm, board, subtype, rev, offsets[i], len(dtbs[i]))
     table += struct.pack("<I", 0)
 
     with open(args.out, "wb") as f:
-        f.write(table.ljust(dtb_off, b"\0"))
-        f.write(dtb.ljust(dtb_size, b"\0"))
+        f.write(table.ljust(offsets[0], b"\0"))
+        for dtb in dtbs:
+            f.write(dtb)
 
 
 if __name__ == "__main__":

@@ -38,5 +38,5 @@ Kernel build requirements:
   absolute paths, for example
   `export MSM8974_KERNEL_HOST_FLAGS="HOSTCC=$(command -v gcc) HOSTCXX=$(command -v g++)"`.
 
-The stock aboot reads a QCDT `dt.img`; `dtbtool_ef63` packs the EF63 DTB for
-every msm-id and board-id pair it lists.
+The stock aboot reads a QCDT `dt.img`; `dtbtool_ef63` packs the DTBs of the
+S, K and L variants, each for every msm-id and board-id pair it lists.
