@@ -19,6 +19,7 @@ TARGET_RECOVERY_DEVICE_MODULES := libinit_ef63
 TARGET_CUSTOM_DTBTOOL := dtbtool_ef63
 TARGET_KERNEL_CONFIG := \
     qcom_defconfig \
+    pantech-msm8974.config \
     ef63.config
 
 # OTA
