@@ -36,6 +36,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     PenMode \
     vendor.lineage.touch@1.0-service.pantech
+PRODUCT_SOONG_NAMESPACES += \
+    $(LOCAL_PATH)/PenMode
 
 # Lights: the backlight, the key backlight of the touch keys and the RGB
 # indicator
