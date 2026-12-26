@@ -1,0 +1,6 @@
+#
+# vendor.prop for ef63
+#
+
+# Touch: a pen like any other, switched on in the pen settings
+ro.vendor.touch.pen=switch

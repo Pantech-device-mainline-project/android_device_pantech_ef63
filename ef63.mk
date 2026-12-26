@@ -31,6 +31,12 @@ PRODUCT_PACKAGES += \
     libmmcamera_imx214 \
     libmmcamera_rumba_sa_eeprom
 
+# Touch: high sensitivity and the pen mode, switched on in the display
+# settings
+PRODUCT_PACKAGES += \
+    PenMode \
+    vendor.lineage.touch@1.0-service.pantech
+
 # Lights: the backlight, the key backlight of the touch keys and the RGB
 # indicator
 PRODUCT_PACKAGES += \

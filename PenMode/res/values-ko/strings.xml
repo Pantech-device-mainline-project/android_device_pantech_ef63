@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="pen_mode_title">펜 모드</string>
+    <string name="pen_mode_summary">터치스크린이 정전식 펜을 더 잘 인식하게 합니다</string>
+</resources>

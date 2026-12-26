@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="pen_mode_title">Pen mode</string>
+    <string name="pen_mode_summary">Makes the touchscreen take a stylus pen better</string>
+</resources>
