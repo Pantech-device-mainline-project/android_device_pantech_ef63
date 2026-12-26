@@ -25,6 +25,12 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/cr-tk-300k.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/cr-tk-300k.kl
 
+# Camera: the sensor library of the rear IMX214 and the calibration library
+# of its EEPROM
+PRODUCT_PACKAGES += \
+    libmmcamera_imx214 \
+    libmmcamera_rumba_sa_eeprom
+
 # Lights: the backlight, the key backlight of the touch keys and the RGB
 # indicator
 PRODUCT_PACKAGES += \
